@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNI.id — Dashboard Promo Ongkir & Milad ke-14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#FAF7EF;
+    --surface:#FFFFFF;
+    --ink:#1B2B22;
+    --muted:#66756C;
+    --deep-green:#0E3B2E;
+    --hni-green:#1F6F4A;
+    --hni-green-soft:#E4EFE7;
+    --gold:#C6971F;
+    --gold-soft:#F7ECD2;
+    --wood:#97663F;
+    --wood-soft:#F1E5D8;
+    --line:#E4DFD1;
+    --danger:#B3452F;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3,h4{font-family:'Fraunces',serif; margin:0; letter-spacing:-0.01em;}
+
+  /* ARCH MOTIF HEADER */
+  header.top{
+    position:relative;
+    background:linear-gradient(180deg,var(--deep-green) 0%, #123f30 100%);
+    color:#F4F1E6;
+    padding:44px 32px 90px;
+    overflow:hidden;
+  }
+  header.top .arches{
+    position:absolute; inset:0; opacity:0.14; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 10% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px),
+      radial-gradient(circle at 30% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px),
+      radial-gradient(circle at 50% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px),
+      radial-gradient(circle at 70% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px),
+      radial-gradient(circle at 90% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px),
+      radial-gradient(circle at 110% 120%, transparent 58px, var(--gold) 59px, var(--gold) 61px, transparent 62px);
+    background-size:220px 220px;
+    background-repeat:repeat-x;
+  }
+  header.top .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px; position:relative;
+  }
+  header.top h1{font-size:clamp(28px,4vw,42px); font-weight:600; max-width:820px; position:relative;}
+  header.top p.sub{max-width:680px; color:#CFE0D5; margin-top:12px; font-size:15.5px; position:relative;}
+  header.top .datebadge{
+    display:inline-flex; gap:8px; align-items:center; margin-top:18px;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(244,241,230,0.25);
+    padding:7px 14px; border-radius:100px; font-size:13px; position:relative;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--gold);}
+
+  nav.tabs{
+    position:sticky; top:0; z-index:20;
+    display:flex; gap:2px; flex-wrap:wrap;
+    background:var(--surface); border-bottom:1px solid var(--line);
+    padding:0 24px; margin-top:-52px; margin-left:16px; margin-right:16px;
+    border-radius:var(--radius) var(--radius) 0 0;
+    box-shadow:0 12px 30px -18px rgba(14,59,46,0.35);
+  }
+  nav.tabs button{
+    appearance:none; border:none; background:none; cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; color:var(--muted);
+    padding:16px 14px; border-bottom:3px solid transparent; white-space:nowrap;
+  }
+  nav.tabs button.active{color:var(--deep-green); border-bottom-color:var(--gold);}
+  nav.tabs button:hover{color:var(--hni-green);}
+
+  main{max-width:1180px; margin:0 auto; padding:28px 24px 80px;}
+  section.panel{display:none; animation:fade .25s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .grid{display:grid; gap:16px;}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr);}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:900px){ .grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px;
+  }
+  .card.kpi{ display:flex; flex-direction:column; gap:6px; }
+  .card.kpi .label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600;}
+  .card.kpi .value{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--deep-green);}
+  .card.kpi .delta{font-size:12.5px; font-weight:600;}
+  .card.kpi .delta.up{color:var(--hni-green);}
+  .card.kpi .delta.down{color:var(--danger);}
+  .card.kpi .note{font-size:12px; color:var(--muted);}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:36px 0 14px;}
+  .section-head h2{font-size:22px; color:var(--deep-green);}
+  .section-head .tag{font-size:11.5px; font-family:'JetBrains Mono',monospace; color:var(--wood); background:var(--wood-soft); padding:4px 10px; border-radius:100px;}
+  .section-head:first-child{margin-top:0;}
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; padding:9px 10px; border-bottom:2px solid var(--line);}
+  td{padding:10px 10px; border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  td.num, th.num{text-align:right; font-family:'JetBrains Mono',monospace;}
+  tr.total td{font-weight:700; background:var(--hni-green-soft); color:var(--deep-green);}
+
+  .chart-wrap{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px;}
+  .chart-wrap h3{font-size:15px; margin-bottom:4px;}
+  .chart-wrap .desc{font-size:12.5px; color:var(--muted); margin-bottom:14px;}
+  canvas{max-height:340px;}
+
+  .pill{display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:100px;}
+  .pill.green{background:var(--hni-green-soft); color:var(--hni-green);}
+  .pill.gold{background:var(--gold-soft); color:#8a6710;}
+  .pill.wood{background:var(--wood-soft); color:var(--wood);}
+  .pill.red{background:#F7E4DF; color:var(--danger);}
+
+  .insight{
+    border-left:3px solid var(--gold); background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--gold);
+    border-radius:10px; padding:16px 18px; margin-bottom:12px;
+  }
+  .insight .n{font-family:'JetBrains Mono',monospace; color:var(--gold); font-weight:700; font-size:12px;}
+  .insight h4{font-size:15px; margin:4px 0 6px; color:var(--deep-green);}
+  .insight p{margin:0; font-size:13.5px; color:#3c4a42;}
+
+  ol.reco{padding-left:20px; margin:0;}
+  ol.reco li{margin-bottom:14px; font-size:14px;}
+  ol.reco li b{color:var(--deep-green);}
+
+  .flag{
+    display:flex; gap:10px; align-items:flex-start;
+    background:var(--gold-soft); border:1px dashed #C6971F80; border-radius:10px; padding:12px 14px; margin-top:8px; font-size:13px; color:#6b5210;
+  }
+  .flag b{color:#6b5210;}
+
+  .two-col{display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px;}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr;}}
+
+  footer.note{max-width:1180px; margin:0 auto; padding:0 24px 60px; color:var(--muted); font-size:12px;}
+  .timeline{display:flex; flex-direction:column; gap:0; margin-top:6px;}
+  .tl-item{display:grid; grid-template-columns:120px 1fr; gap:14px; padding:12px 0; border-bottom:1px solid var(--line);}
+  .tl-item:last-child{border-bottom:none;}
+  .tl-item .date{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--wood); font-weight:600;}
+  .tl-item .desc-t{font-size:13.5px;}
+  .tl-item .desc-t b{color:var(--deep-green);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="arches"></div>
+  <div class="eyebrow">HNI.id · Halmall Business Intelligence</div>
+  <h1>Dashboard Promo Ongkir Juli 2026 &amp; Rencana Milad ke-14</h1>
+  <p class="sub">Analisis cost promo subsidi ongkir, efektivitas broadcast, kontribusi referral affiliator, serta simulasi skema promo kelipatan 14 untuk Agustus 2026 — disusun dari data transaksi finished, dashboard operasional Metabase, dan rekap promo Jan–Jun 2026.</p>
+  <div class="datebadge"><span class="dot"></span> Data transaksi: 1–26 Juli 2026 · Cross-check Metabase per 27 Juli 2026</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="ringkasan" class="active">Ringkasan</button>
+  <button data-tab="promo-juli">Promo Juli</button>
+  <button data-tab="efektivitas">Efektivitas Bulanan</button>
+  <button data-tab="broadcast">Broadcast</button>
+  <button data-tab="referral">Referral Affiliator</button>
+  <button data-tab="insight">Insight Tambahan</button>
+  <button data-tab="agustus">Rencana Agustus</button>
+  <button data-tab="rekomendasi">Rekomendasi</button>
+</nav>
+
+<main>
+
+  <!-- ================= RINGKASAN ================= -->
+  <section class="panel active" id="ringkasan">
+    <div class="section-head"><h2>Ringkasan Eksekutif — Juli 2026</h2><span class="tag">s/d 26 Juli</span></div>
+    <div class="grid cols-4">
+      <div class="card kpi">
+        <span class="label">Total Omset</span>
+        <span class="value">Rp749,15 Jt</span>
+        <span class="note">2.592 order · resmi Metabase s/d 27 Jul: Rp819,96 Jt / 2.825 order</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Cost Subsidi Ongkir</span>
+        <span class="value">Rp31,91 Jt</span>
+        <span class="delta down">4,26% dari omset</span>
+        <span class="note">naik tipis dari Juni (4,19%), masih jauh di bawah rata-rata Jan–Mar (~4,9–5,0%)</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Transaksi Pakai Referral</span>
+        <span class="value">30,79%</span>
+        <span class="delta up">798 dari 2.592 order</span>
+        <span class="note">omset referral Rp216,24 Jt (28,86% total) · fee affiliator Rp7,78 Jt</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Hari Spesial (Semua Ekspedisi)</span>
+        <span class="value">Rp817rb</span>
+        <span class="note">biaya tambahan bersih dari membuka sameday/instant/nextday pada 7, 17, 25 Juli — hanya 2,6% dari total cost bulan</span>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Empat Pertanyaan Utama</h2></div>
+    <div class="grid cols-2">
+      <div class="card">
+        <b>1) Summary &amp; cost promo Juli</b>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">Cost aktual Rp31,91 Jt (4,26% omset). Tier Rp120rb (disc 10rb) menyumbang cost terbesar dalam jumlah transaksi, tapi tier Rp450rb (disc 50rb) paling efisien secara persentase (3,94%). Lihat tab <i>Promo Juli</i>.</p>
+      </div>
+      <div class="card">
+        <b>2) Efektivitas vs bulan sebelumnya</b>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">Trend efisiensi Jan→Jun terus membaik (5,05%→4,19%). Juli sedikit naik ke 4,26% — masih sehat, perlu dipantau agar tidak terus naik. Lihat tab <i>Efektivitas Bulanan</i>.</p>
+      </div>
+      <div class="card">
+        <b>3) Efektivitas broadcast</b>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">Broadcast churn mitra: reaktivasi 18,00% vs 15,16% kontrol alami (lift +2,84pp). Broadcast keranjang tertinggal jauh lebih efektif: 22–27% reaktivasi. Lihat tab <i>Broadcast</i>.</p>
+      </div>
+      <div class="card">
+        <b>4) Transaksi referral</b>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0;">30,79% order Juli memakai link referral — porsi yang besar. 444 affiliator aktif, tapi mayoritas kontribusi omset terkonsentrasi di segelintir top affiliator. Lihat tab <i>Referral Affiliator</i>.</p>
+      </div>
+    </div>
+    <div class="flag"><b>Catatan metodologi:</b> Perhitungan cost mengikuti metodologi file <span class="mono">Promo_hni_id_2026.xlsx</span> (subsidi = MIN(potongan tier, harga_kurir asli), dibaca langsung dari kolom <span class="mono">total_discount</span> transaksi finished). Klasifikasi layanan "reguler" vs "bukan reguler" (sameday/instant/nextday) memakai asumsi pemetaan kode kurir standar — mohon dikonfirmasi ke tim ops/IT bila ada kode yang berbeda maknanya.</div>
+  </section>
+
+  <!-- ================= PROMO JULI ================= -->
+  <section class="panel" id="promo-juli">
+    <div class="section-head"><h2>Summary Promo Ongkir Juli 2026</h2><span class="tag">Reguler: min 120K/240K/450K · disc 10K/20K/50K</span></div>
+
+    <div class="two-col">
+      <div class="chart-wrap">
+        <h3>Cost &amp; Omset per Tier</h3>
+        <div class="desc">Subsidi ongkir aktual (setelah cap ke harga kurir asli) dibanding omset per tier.</div>
+        <canvas id="chartTier"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;margin-bottom:10px;">Tabel Rekap Tier</h3>
+        <table>
+          <thead><tr><th>Tier</th><th class="num">Trx</th><th class="num">Omset</th><th class="num">Subsidi</th><th class="num">% Cost</th></tr></thead>
+          <tbody>
+            <tr><td>No Promo (&lt;120rb)</td><td class="num">461</td><td class="num">35,08 Jt</td><td class="num">7rb*</td><td class="num">0,02%</td></tr>
+            <tr><td>Tier 120K → disc 10K</td><td class="num">1.044</td><td class="num">178,66 Jt</td><td class="num">9,21 Jt</td><td class="num">5,15%</td></tr>
+            <tr><td>Tier 240K → disc 20K</td><td class="num">645</td><td class="num">205,47 Jt</td><td class="num">9,69 Jt</td><td class="num">4,71%</td></tr>
+            <tr><td>Tier 450K → disc 50K</td><td class="num">442</td><td class="num">329,95 Jt</td><td class="num">13,01 Jt</td><td class="num">3,94%</td></tr>
+            <tr class="total"><td>TOTAL</td><td class="num">2.592</td><td class="num">749,15 Jt</td><td class="num">31,91 Jt</td><td class="num">4,26%</td></tr>
+          </tbody>
+        </table>
+        <div class="flag" style="margin-top:14px;">*461 order di bawah Rp120rb tetap tercatat subsidi Rp7.000 (total, bukan per order) — kemungkinan anomali/edge case data, disarankan cek ke tim data.</div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Tren Harian</h2></div>
+    <div class="chart-wrap">
+      <h3>Order &amp; % Cost/Omset per Hari (1–26 Juli)</h3>
+      <div class="desc">Batang gold = tanggal spesial (semua layanan ekspedisi dibuka). 26 Juli data belum penuh (cutoff jam 13:55).</div>
+      <canvas id="chartDaily"></canvas>
+    </div>
+
+    <div class="section-head"><h2>Dampak Hari Spesial (7, 17, 25 Juli)</h2></div>
+    <div class="grid cols-3">
+      <div class="card kpi">
+        <span class="label">Order pada 3 hari spesial</span>
+        <span class="value">307</span>
+        <span class="note">omset Rp87,56 Jt</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Subsidi total 3 hari</span>
+        <span class="value">Rp4,13 Jt</span>
+        <span class="note">≈13% dari total cost bulan, dari hanya 3 dari 26 hari</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Biaya tambahan bersih</span>
+        <span class="value">Rp817,85rb</span>
+        <span class="note">subsidi ke layanan non-reguler (sameday/instant/nextday) yang hanya berlaku 3 hari ini — dan Rp0 di hari lain (aturan berjalan sesuai rencana)</span>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px;">7 Juli adalah hari dengan volume order tertinggi sebulan (164 order) — mengindikasikan pembukaan semua layanan ekspedisi cukup efektif mendorong transaksi dengan biaya marginal yang kecil.</p>
+  </section>
+
+  <!-- ================= EFEKTIVITAS BULANAN ================= -->
+  <section class="panel" id="efektivitas">
+    <div class="section-head"><h2>Efektivitas Promo: Juli vs Bulan Sebelumnya</h2><span class="tag">Jan–Jul 2026</span></div>
+    <div class="chart-wrap">
+      <h3>Omset Bulanan &amp; % Cost/Omset</h3>
+      <div class="desc">Batang = total omset (Jt Rp), garis = persentase cost subsidi ongkir terhadap omset. Juli bersifat parsial (s/d 26 Juli).</div>
+      <canvas id="chartMonthly"></canvas>
+    </div>
+    <div class="grid cols-2" style="margin-top:16px;">
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;">Yang membaik</h3>
+        <p style="font-size:13.5px;">Efisiensi cost turun konsisten dari Januari (5,05%) ke Juni (4,19%) — penurunan ~86 basis poin dalam 5 bulan, sambil omset relatif stabil di kisaran Rp670–765 Jt/bulan. Ini artinya tim berhasil menjaga tingkat promosi tanpa membakar cost secara berlebihan.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;">Yang perlu diperhatikan</h3>
+        <p style="font-size:13.5px;">Juli naik tipis ke 4,26% (data parsial 26 hari) — kemungkinan kontribusi dari hari spesial (buka semua ekspedisi) dan hari libur/weekend. Ini masih dalam rentang sehat, tapi perlu dipantau agar tren penurunan tidak berbalik arah menjelang Agustus yang volumenya diperkirakan naik karena Milad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BROADCAST ================= -->
+  <section class="panel" id="broadcast">
+    <div class="section-head"><h2>Efektivitas Broadcast</h2><span class="tag">Reaktivasi di bulan Juli</span></div>
+
+    <div class="two-col">
+      <div class="chart-wrap">
+        <h3>Broadcast Churn Mitra (April) vs Kontrol Alami</h3>
+        <div class="desc">Dari 1.979 mitra churn, baru 600 (30%) yang sudah di-broadcast (ditandai kuning pada file sumber). 1.379 sisanya jadi kelompok kontrol alami.</div>
+        <canvas id="chartChurn"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;margin-bottom:10px;">Angka Kunci</h3>
+        <table>
+          <tbody>
+            <tr><td>Sudah di-broadcast</td><td class="num">600 mitra</td></tr>
+            <tr><td>→ Reaktivasi Juli</td><td class="num">108 (18,00%)</td></tr>
+            <tr><td>→ Omset reaktivasi</td><td class="num">Rp40,34 Jt</td></tr>
+            <tr><td>Belum di-broadcast</td><td class="num">1.379 mitra</td></tr>
+            <tr><td>→ Reaktivasi alami</td><td class="num">209 (15,16%)</td></tr>
+            <tr class="total"><td>Lift dari broadcast</td><td class="num">+2,84 poin (+18,7% relatif)</td></tr>
+          </tbody>
+        </table>
+        <div class="flag">Backlog: 1.379 mitra churn masih menunggu broadcast. Baseline reaktivasi alami saja sudah 15% — broadcast memberi lift tambahan, tapi tidak sebesar yang mungkin diharapkan. Pertimbangkan variasi pesan/insentif untuk memperbesar lift.</div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Broadcast Produk di Keranjang (Juni)</h2></div>
+    <div class="two-col">
+      <div class="chart-wrap">
+        <h3>Reaktivasi per Produk</h3>
+        <div class="desc">% mitra yang bertransaksi kembali di Juli setelah dikirimi reminder produk di keranjang.</div>
+        <canvas id="chartCart"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;margin-bottom:10px;">Rekap Grup Produk</h3>
+        <table>
+          <thead><tr><th>Grup</th><th class="num">Mitra</th><th class="num">Reaktivasi</th><th class="num">Omset</th></tr></thead>
+          <tbody>
+            <tr><td>ZIDAVIT / FITAGO / HNI HEALTH</td><td class="num">103</td><td class="num">25 (24,27%)</td><td class="num">Rp14,80 Jt</td></tr>
+            <tr><td>Madu Multiflora / ADENI / EGM</td><td class="num">151</td><td class="num">25 (16,56%)</td><td class="num">Rp14,08 Jt</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">Broadcast keranjang jauh lebih efektif (16–27%) dibanding broadcast churn (18%) — masuk akal karena target sudah lebih "hangat" (baru tertinggal di keranjang, bukan sudah lama tidak transaksi).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFERRAL ================= -->
+  <section class="panel" id="referral">
+    <div class="section-head"><h2>Transaksi Referral Affiliator — Juli</h2><span class="tag">798 dari 2.592 order</span></div>
+    <div class="grid cols-4">
+      <div class="card kpi"><span class="label">Porsi Transaksi</span><span class="value">30,79%</span><span class="note">798 order pakai referral</span></div>
+      <div class="card kpi"><span class="label">Porsi Omset</span><span class="value">28,86%</span><span class="note">Rp216,24 Jt dari Rp749,15 Jt</span></div>
+      <div class="card kpi"><span class="label">Total Fee Affiliator</span><span class="value">Rp7,78 Jt</span><span class="note">≈3,6% dari omset referral</span></div>
+      <div class="card kpi"><span class="label">Affiliator Aktif</span><span class="value">444</span><span class="note">unik, bertransaksi di Juli</span></div>
+    </div>
+
+    <div class="two-col" style="margin-top:16px;">
+      <div class="chart-wrap">
+        <h3>Referral vs Non-Referral</h3>
+        <div class="desc">Perbandingan porsi order &amp; omset.</div>
+        <canvas id="chartReferral"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;margin-bottom:10px;">Top 10 Affiliator (Juli)</h3>
+        <table>
+          <thead><tr><th>ID</th><th class="num">Trx</th><th class="num">Omset</th><th class="num">Fee</th></tr></thead>
+          <tbody id="tblTopAff"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="flag" style="margin-top:14px;"><b>Konteks profil affiliator (dari dokumen baseline):</b> Juni 2026 tercatat 552 affiliator aktif referral, turun jadi 336 di Juli (data berjalan). Median omset per affiliator hanya ~Rp190–200rb/bulan — porsi order referral yang tinggi (30,8%) justru datang dari basis affiliator yang relatif kecil dan tidak terlalu aktif secara individual, artinya kontribusinya sangat terdistribusi (444 orang berkontribusi, bukan didominasi segelintir nama besar).</div>
+  </section>
+
+  <!-- ================= INSIGHT TAMBAHAN ================= -->
+  <section class="panel" id="insight">
+    <div class="section-head"><h2>Insight Tambahan</h2><span class="tag">Temuan di luar 4 pertanyaan utama</span></div>
+
+    <div class="insight">
+      <span class="n">01 — PERILAKU BELANJA</span>
+      <h4>Threshold-bunching kuat di Rp120rb, lemah di tier lain</h4>
+      <p>Jumlah order di rentang Rp90–120rb (di bawah tier 1) = 186, tapi di rentang Rp120–150rb (baru lewat tier 1) = 336 — hampir 2x lipat. Ini indikasi kuat mitra sengaja menambah belanja untuk mengejar diskon ongkir. Pola serupa jauh lebih lemah di ambang Rp240rb (182 vs 149) dan Rp450rb (44 vs 56). <b>Tier Rp120rb adalah titik psikologis paling efektif mendorong kenaikan AOV</b> — pertimbangkan untuk mempertahankan ambang rendah semacam ini di skema baru.</p>
+    </div>
+
+    <div class="insight">
+      <span class="n">02 — ROI HARI SPESIAL</span>
+      <h4>Buka semua ekspedisi: biaya kecil, sinyal volume positif</h4>
+      <p>Biaya tambahan bersih dari membuka sameday/instant/nextday hanya Rp817.850 untuk 3 hari (7,6% dari transaksi bulan berasal dari 3 hari ini saja), dan 7 Juli tercatat sebagai hari dengan order tertinggi sebulan (164 order). Perlu A/B lanjutan untuk memastikan ini sungguh insentif tambahan atau sekadar hari dengan traffic organik tinggi (7 Juli adalah hari kerja awal bulan/TP mitra).</p>
+    </div>
+
+    <div class="insight">
+      <span class="n">03 — AKTIVASI AFFILIATOR</span>
+      <h4>Basis affiliator aktif menyusut, padahal kontribusinya besar</h4>
+      <p>Affiliator aktif referral turun dari 552 (Juni) ke 336 (Juli, data berjalan), sementara porsi omset dari referral tetap ~29-30%. Basis yang menyusut tapi kontribusinya stabil berarti ruang pertumbuhan besar jika lebih banyak mitra diaktifkan menjadi affiliator — ini relevan langsung dengan Campaign Affiliator Milad ke-14 yang akan datang.</p>
+    </div>
+
+    <div class="insight">
+      <span class="n">04 — BACKLOG BROADCAST</span>
+      <h4>70% mitra churn (1.379 orang) belum tersentuh broadcast</h4>
+      <p>Dengan reaktivasi alami saja 15% dan reaktivasi ter-broadcast 18%, menyelesaikan backlog broadcast ke seluruh 1.979 mitra berpotensi menghasilkan puluhan juta rupiah omset tambahan tanpa perlu insentif baru — hanya butuh eksekusi BC yang lebih cepat.</p>
+    </div>
+
+    <div class="insight">
+      <span class="n">05 — ANOMALI DATA</span>
+      <h4>Subsidi ongkir tercatat pada order di bawah minimum promo</h4>
+      <p>461 order bernilai &lt;Rp120rb (seharusnya tidak eligible) tetap tercatat total subsidi Rp7.000 (kemungkinan hanya 1 order bermasalah). Nilainya kecil sehingga tidak signifikan secara finansial, tapi baik untuk audit sistem promo agar rule engine benar-benar konsisten.</p>
+    </div>
+
+    <div class="insight">
+      <span class="n">06 — LAYANAN NON-REGULER</span>
+      <h4>Porsi sameday/instant/nextday hanya ~6,6% dari total order</h4>
+      <p>Mayoritas mutlak (93,4%) pengiriman tetap memakai layanan reguler/ekonomis (J&amp;T EZ, JNE REG23/CTC23, SiCepat REG) — relevan untuk estimasi biaya bila promo diperluas ke semua layanan secara permanen (bukan hanya 3 hari spesial); dampaknya diperkirakan tetap kecil karena basis ordernya sendiri kecil.</p>
+    </div>
+  </section>
+
+  <!-- ================= AGUSTUS ================= -->
+  <section class="panel" id="agustus">
+    <div class="section-head"><h2>Rencana Promo Agustus 2026 — Milad ke-14</h2><span class="tag">Ongkir kelipatan 14 + Campaign Affiliator</span></div>
+
+    <div class="grid cols-3">
+      <div class="card kpi"><span class="label">Tier 1</span><span class="value">140K → 10K</span></div>
+      <div class="card kpi"><span class="label">Tier 2</span><span class="value">280K → 25K</span></div>
+      <div class="card kpi"><span class="label">Tier 3</span><span class="value">520K → 55K</span></div>
+    </div>
+
+    <div class="section-head"><h2>Simulasi Cost: Skema Juli vs Skema Kelipatan 14</h2></div>
+    <div class="two-col">
+      <div class="chart-wrap">
+        <h3>Perbandingan Skema (diterapkan ke pola belanja Juli)</h3>
+        <div class="desc">Simulasi: kedua skema diterapkan ke seluruh transaksi Juli apa adanya (tanpa batasan hari/layanan) agar perbandingan setara — bukan angka realisasi aktual.</div>
+        <canvas id="chartSchemeCompare"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Fraunces',serif;font-size:15px;margin-bottom:10px;">Hasil Simulasi</h3>
+        <table>
+          <tbody>
+            <tr><td>Skema Juli (120/240/450)</td><td class="num">Rp33,71 Jt (4,50%)</td></tr>
+            <tr><td>Skema Kelipatan 14 (140/280/520)</td><td class="num">Rp30,91 Jt (4,13%)</td></tr>
+            <tr class="total"><td>Selisih</td><td class="num">-Rp2,80 Jt (-8,3%)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">Pada volume &amp; sebaran nilai belanja yang sama, skema kelipatan 14 <b>lebih hemat ~8,3%</b> karena ambang minimum sedikit lebih tinggi, sambil tetap terasa "murah hati" karena angka Rp10rb/25rb/55rb bulat dan related dengan angka 14 (branding Milad).</p>
+      </div>
+    </div>
+
+    <div class="flag"><b>Proyeksi cost Agustus (kasar):</b> Jika pace transaksi Agustus mirip Juli (Rp30,9 Jt subsidi/26 hari), prorata 1 bulan penuh (30 hari) ≈ Rp35,7 Jt. Dengan tambahan uplift traffic dari Milad &amp; campaign affiliator (asumsi konservatif +10–20% di sekitar tanggal event), cost ongkir Agustus diperkirakan berada di kisaran <b>Rp33–40 Jt</b> — perlu dikonfirmasi ulang oleh tim Finance sebagai budget cap.</div>
+
+    <div class="section-head"><h2>Campaign Affiliator Milad ke-14</h2></div>
+    <div class="chart-wrap">
+      <h3>Timeline Campaign</h3>
+      <div class="timeline">
+        <div class="tl-item"><span class="date">27–31 Jul</span><span class="desc-t"><b>Sounding awal</b> — broadcast WA + Channel WA, info campaign akan mulai</span></div>
+        <div class="tl-item"><span class="date">3–16 Agu</span><span class="desc-t"><b>Campaign berjalan</b> (2 minggu) — transaksi referral dihitung, leaderboard update berkala</span></div>
+        <div class="tl-item"><span class="date">16 Agu, 23:59</span><span class="desc-t"><b>Closing transaksi</b> — cut-off terakhir</span></div>
+        <div class="tl-item"><span class="date">17–20 Agu</span><span class="desc-t"><b>Verifikasi &amp; rekap pemenang</b> per tier</span></div>
+        <div class="tl-item"><span class="date">20–21 Agu</span><span class="desc-t"><b>Konfirmasi ke pemenang</b> — info cara klaim (booth/dikirim)</span></div>
+        <div class="tl-item"><span class="date">23 Agu</span><span class="desc-t"><b>Hari H Milad ke-14</b> — klaim hadiah di booth HNI</span></div>
+      </div>
+    </div>
+
+    <div class="grid cols-3" style="margin-top:16px;">
+      <div class="card"><span class="pill green">STARTER</span><h3 style="font-family:'Fraunces',serif;font-size:16px;margin:8px 0;">5 transaksi referral</h3><p style="font-size:13px;color:var(--muted);">Voucher belanja kecil · estimasi 7–10 orang (vs ~5 organik)</p></div>
+      <div class="card"><span class="pill gold">NAIK KELAS</span><h3 style="font-family:'Fraunces',serif;font-size:16px;margin:8px 0;">Rp2,8 Jt belanja referral</h3><p style="font-size:13px;color:var(--muted);">Voucher lebih besar · estimasi 6–10 orang (vs ~4 organik)</p></div>
+      <div class="card"><span class="pill wood">TOP AFFILIATOR</span><h3 style="font-family:'Fraunces',serif;font-size:16px;margin:8px 0;">Rp4,2 Jt belanja referral</h3><p style="font-size:13px;color:var(--muted);">Merchandise spesial edisi Milad · estimasi 3–5 orang (vs ~2 organik)</p></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px;">Estimasi tambahan omset dari campaign (14 hari berjalan): ±Rp197 Jt + 15–30% uplift → perkiraan realistis tambahan omset <b>Rp9,6–27,7 Jt</b>.</p>
+    <div class="flag"><b>Open item:</b> Nominal voucher &amp; merchandise per tier belum ditetapkan pasti di dokumen sumber ("bisa didiskusikan") — cost campaign affiliator ini <b>belum termasuk</b> dalam proyeksi cost ongkir Agustus di atas dan perlu dihitung terpisah setelah nominal reward difinalkan.</div>
+  </section>
+
+  <!-- ================= REKOMENDASI ================= -->
+  <section class="panel" id="rekomendasi">
+    <div class="section-head"><h2>Rekomendasi untuk Promo Berikutnya</h2></div>
+    <ol class="reco">
+      <li><b>Adopsi skema kelipatan 14 untuk Agustus</b> — selaras branding Milad ke-14 dan terbukti ~8,3% lebih hemat cost pada pola belanja yang sama, tanpa mengurangi daya tarik promo (nilai diskon nominal tetap terasa besar).</li>
+      <li><b>Pertahankan ambang tier pertama tetap rendah</b> (Rp120–140rb) — data menunjukkan ini titik paling efektif mendorong AOV lewat threshold-bunching. Jangan menaikkan tier 1 terlalu jauh dari kebiasaan belanja natural.</li>
+      <li><b>Selaraskan hari spesial (semua ekspedisi) dengan tanggal strategis Milad</b> — misalnya H-1 (14 Agustus), 15 Agustus, dan hari H (23 Agustus) — mengikuti pola Juli yang biaya marginalnya kecil (~Rp0,8 Jt/3 hari) namun berkorelasi dengan volume order tinggi.</li>
+      <li><b>Percepat penyelesaian backlog broadcast churn</b> — 1.379 dari 1.979 mitra churn (70%) belum di-broadcast, padahal potensi reaktivasi (15–18%) sudah terbukti dari data yang ada.</li>
+      <li><b>Jadikan broadcast reminder keranjang sebagai proses rutin/otomatis</b>, bukan ad hoc — ini adalah kanal broadcast paling efektif (22–27% reaktivasi) dibanding broadcast churn (18%).</li>
+      <li><b>Finalkan nominal reward Campaign Affiliator sebelum broadcast sounding 27–31 Juli</b> agar cost campaign bisa dihitung dan disetujui Finance bersamaan dengan budget promo ongkir Agustus.</li>
+      <li><b>Investigasi anomali subsidi pada order di bawah minimum promo</b> bersama tim IT/data — nilainya kecil namun sebaiknya rule engine diverifikasi tetap konsisten.</li>
+      <li><b>Pasang guardrail cost/omset bulanan</b> (mis. alert bila &gt;5%) mengingat tren Juli mulai naik tipis dari titik terendah Juni, dan Agustus diperkirakan volumenya lebih tinggi karena event Milad.</li>
+    </ol>
+    <div class="section-head"><h2>Hal yang Masih Perlu Dikonfirmasi</h2></div>
+    <div class="flag">1) Pemetaan kode layanan kurir ke kategori "reguler" (asumsi: EZ, REG23, CTC23, REG, regular, JTR23, JND = reguler; instant, sameday, YES23, GOKIL = non-reguler) — mohon validasi ke tim ops.</div>
+    <div class="flag">2) Nominal voucher &amp; merchandise Campaign Affiliator Milad ke-14 per tier (Starter/Naik Kelas/Top Affiliator).</div>
+    <div class="flag">3) Data Juli baru mencakup 1–26 Juli — angka final bulan penuh perlu ditarik ulang mendekati akhir bulan untuk laporan resmi ke Finance.</div>
+  </section>
+
+</main>
+
+<footer class="note">
+  Sumber data: transaction_finish (1–26 Juli 2026), Metabase HNI.ID &amp; HNI.ID Operasional (per 27 Juli 2026), Promo_hni_id_2026.xlsx (Jan–Jun), Mitra Transaksi April 2026 (broadcast churn), Produk Keranjang Juni 2026 (2 file), New Promo Affiliator (Campaign Milad ke-14). Disusun untuk Halmall / HNI.id — internal use.
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Inter',sans-serif";
+Chart.defaults.color = '#4b5a52';
+const GREEN = '#1F6F4A', DEEPGREEN='#0E3B2E', GOLD = '#C6971F', WOOD = '#97663F', GREENSOFT='#BFE0CD', GOLDSOFT='#EBD9A6', LINE='#E4DFD1';
+
+// TABS
+const buttons = document.querySelectorAll('nav.tabs button');
+buttons.forEach(b=>{
+  b.addEventListener('click', ()=>{
+    buttons.forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+  });
+});
+
+// ---- Tier chart (Promo Juli) ----
+new Chart(document.getElementById('chartTier'), {
+  type:'bar',
+  data:{
+    labels:['No Promo','Tier 120K','Tier 240K','Tier 450K'],
+    datasets:[
+      {label:'Omset (Jt)', data:[35.08,178.66,205.47,329.95], backgroundColor:GREENSOFT, yAxisID:'y'},
+      {label:'Subsidi (Jt)', data:[0.007,9.21,9.69,13.01], backgroundColor:GOLD, yAxisID:'y1'}
+    ]
+  },
+  options:{
+    responsive:true,
+    scales:{
+      y:{position:'left', title:{display:true,text:'Omset (Jt Rp)'}},
+      y1:{position:'right', grid:{drawOnChartArea:false}, title:{display:true,text:'Subsidi (Jt Rp)'}}
+    }
+  }
+});
+
+// ---- Daily trend ----
+const dailyLabels = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26'];
+const dailyOrders = [118,120,122,127,93,127,164,126,112,106,87,63,100,108,113,94,98,88,69,106,113,100,104,76,45,13];
+const dailyPct = [4.07,4.60,4.01,4.42,4.37,3.98,4.98,4.50,4.57,4.21,3.94,4.02,4.16,4.02,4.13,3.62,4.22,4.50,4.53,4.43,3.99,4.78,4.25,3.49,4.75,2.77];
+const specialIdx = [6,16,24]; // index for day 7,17,25
+new Chart(document.getElementById('chartDaily'), {
+  type:'bar',
+  data:{
+    labels:dailyLabels,
+    datasets:[
+      {type:'bar', label:'Jumlah Order', data:dailyOrders, backgroundColor: dailyLabels.map((_,i)=> specialIdx.includes(i)? GOLD : GREENSOFT), yAxisID:'y'},
+      {type:'line', label:'% Cost/Omset', data:dailyPct, borderColor:DEEPGREEN, backgroundColor:DEEPGREEN, yAxisID:'y1', tension:.3, pointRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,
+    scales:{
+      y:{position:'left', title:{display:true,text:'Jumlah Order'}},
+      y1:{position:'right', grid:{drawOnChartArea:false}, title:{display:true,text:'% Cost/Omset'}}
+    }
+  }
+});
+
+// ---- Monthly comparison ----
+new Chart(document.getElementById('chartMonthly'), {
+  data:{
+    labels:['Jan','Feb','Mar','Apr','Mei','Jun','Jul*'],
+    datasets:[
+      {type:'bar', label:'Omset (Jt Rp)', data:[725.26,671.52,672.20,764.16,715.20,737.22,749.15], backgroundColor:GREENSOFT, yAxisID:'y'},
+      {type:'line', label:'% Cost/Omset', data:[5.05,4.90,4.98,4.53,4.43,4.19,4.26], borderColor:GOLD, backgroundColor:GOLD, yAxisID:'y1', tension:.3, pointRadius:4}
+    ]
+  },
+  options:{
+    responsive:true,
+    scales:{
+      y:{position:'left', title:{display:true,text:'Omset (Jt Rp)'}},
+      y1:{position:'right', grid:{drawOnChartArea:false}, title:{display:true,text:'% Cost/Omset'}, min:3.5, max:5.5}
+    }
+  }
+});
+
+// ---- Churn broadcast ----
+new Chart(document.getElementById('chartChurn'), {
+  type:'bar',
+  data:{
+    labels:['Sudah di-broadcast (600)','Belum di-broadcast (1.379)'],
+    datasets:[{label:'% Reaktivasi Juli', data:[18.00,15.16], backgroundColor:[GREEN,WOOD]}]
+  },
+  options:{responsive:true, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{title:{display:true,text:'% reaktivasi'}, max:22}}}
+});
+
+// ---- Cart broadcast ----
+new Chart(document.getElementById('chartCart'), {
+  type:'bar',
+  data:{
+    labels:['ZIDAVIT','FITAGO','HNI HEALTH','Madu Multiflora','ADENI','EGM'],
+    datasets:[{label:'% Reaktivasi', data:[26.09,26.67,22.39,17.78,14.29,15.53], backgroundColor:[GREEN,GREEN,GREEN,GOLD,GOLD,GOLD]}]
+  },
+  options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{title:{display:true,text:'% reaktivasi'}, max:32}}}
+});
+
+// ---- Referral donut ----
+new Chart(document.getElementById('chartReferral'), {
+  type:'doughnut',
+  data:{
+    labels:['Order Referral (798)','Order Non-Referral (1.794)'],
+    datasets:[{data:[798,1794], backgroundColor:[GOLD,GREENSOFT]}]
+  },
+  options:{responsive:true, plugins:{legend:{position:'bottom'}}}
+});
+
+// ---- Scheme comparison ----
+new Chart(document.getElementById('chartSchemeCompare'), {
+  type:'bar',
+  data:{
+    labels:['Skema Juli (120/240/450)','Skema Kelipatan 14 (140/280/520)'],
+    datasets:[{label:'Simulasi Subsidi (Jt Rp)', data:[33.71,30.91], backgroundColor:[WOOD,GREEN]}]
+  },
+  options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{title:{display:true,text:'Subsidi (Jt Rp)'}}}}
+});
+
+// ---- Top affiliator table ----
+const topAff = [
+  ['00359410',20,'7,34 Jt','220.290'],
+  ['00514601',13,'4,91 Jt','147.180'],
+  ['01517861',15,'4,32 Jt','129.570'],
+  ['00326970',9,'3,60 Jt','108.000'],
+  ['00520281',9,'3,40 Jt','101.880'],
+  ['00175311',16,'3,21 Jt','96.180'],
+  ['00536418',10,'2,63 Jt','78.870'],
+  ['01870788',4,'2,41 Jt','72.150'],
+  ['00389685',7,'2,40 Jt','72.090'],
+  ['00245352',7,'2,20 Jt','65.970'],
+];
+const tbody = document.getElementById('tblTopAff');
+topAff.forEach(r=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">Rp${r[3]}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
